@@ -1,0 +1,16 @@
+# forge build and forge test. OpenZeppelin and forge-std come from npm.
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+cache_path = "cache"
+libs = ["node_modules"]
+remappings = ["@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+              "@openzeppelin/contracts-upgradeable/=node_modules/@openzeppelin/contracts-upgradeable/",
+              "forge-std/=node_modules/forge-std/src/"]
+solc_version = "0.8.28"
+
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 1
