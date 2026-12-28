@@ -1,6 +1,6 @@
 """Read Fly Scan's verdict on a Celo token from the chain, and check the full report against its on-chain hash.
 
-    FLYSCAN_REGISTRY=0x... python read_verdict.py 0x71e26d0E519D14591b9dE9a0fE9513A398101490
+    python read_verdict.py 0x71e26d0E519D14591b9dE9a0fE9513A398101490
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from eth_utils import keccak
 import celoprobe
 
 API = "https://flyai-x402.fly.dev/celo/{token}"
+REGISTRY = "0xf0b95D90e09F5967831338CF7cdE019C7ab02b8b"
 VERDICT = "(uint8,uint16,uint16,uint16,uint40,address,bytes32)"
 NAMES = ["unknown", "clear", "caution", "danger"]
 
@@ -33,7 +34,7 @@ def report_hash(report: dict) -> str:
 
 
 if __name__ == "__main__":
-    registry, token = os.environ["FLYSCAN_REGISTRY"], sys.argv[1]
+    registry, token = os.environ.get("FLYSCAN_REGISTRY", REGISTRY), sys.argv[1]
     v = verdict_of(registry, token)
     print(json.dumps(v, indent=2))
     if v["verdict"] != "unknown" or v["at"]:

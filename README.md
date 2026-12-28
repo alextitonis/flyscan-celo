@@ -14,7 +14,7 @@ writes the answer on chain, where any agent, wallet or contract can read it for 
 
 ## Registry
 
-Celo mainnet: deployment in progress. The address will be listed here.
+Celo mainnet: [`0xf0b95D90e09F5967831338CF7cdE019C7ab02b8b`](https://celoscan.io/address/0xf0b95D90e09F5967831338CF7cdE019C7ab02b8b)
 
 ## Use it from a contract
 
